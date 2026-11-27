@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETIX | Modern Performance & Fitness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo">
+        <span class="logo-dot"></span>KINETIX
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#workouts">Workouts</a>
+        <a href="#calculator">Macros</a>
+        <a href="#timer">HIIT Timer</a>
+        <a href="#tracker">Tracker</a>
+        <a href="#pricing">Memberships</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#pricing" class="btn btn-primary btn-sm">Join Club</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge">PERFORMANCE ENGINE v2.6</div>
+          <h1>ENGINEER YOUR <span class="text-accent">PEAK</span> PHYSIQUE.</h1>
+          <p class="hero-sub">
+            Precision strength programming, real-time biometric macro calculation, and metabolic interval training built into one kinetic platform.
+          </p>
+          <div class="hero-cta">
+            <a href="#workouts" class="btn btn-primary">Explore Protocols</a>
+            <a href="#timer" class="btn btn-outline">Launch HIIT Timer</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-num" data-target="48">0</span><span class="text-accent">+</span>
+              <span class="stat-label">Structured Programs</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" data-target="98">0</span><span class="text-accent">%</span>
+              <span class="stat-label">Client Adherence</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num" data-target="14">0</span><span class="text-accent">k</span>
+              <span class="stat-label">Active Athletes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="glass-card dashboard-preview">
+            <div class="card-header">
+              <span class="status-pill"><span class="pulse"></span> LIVE TELEMETRY</span>
+              <span class="mono text-muted">SESSION #042</span>
+            </div>
+            <div class="metric-row">
+              <div class="metric-box">
+                <span class="metric-title">HEART RATE</span>
+                <span class="metric-val mono text-cyan">164 <small>BPM</small></span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-title">OUTPUT</span>
+                <span class="metric-val mono text-accent">412 <small>WATTS</small></span>
+              </div>
+            </div>
+            <div class="bar-chart">
+              <div class="bar" style="--h: 45%"><span>MON</span></div>
+              <div class="bar" style="--h: 72%"><span>TUE</span></div>
+              <div class="bar" style="--h: 60%"><span>WED</span></div>
+              <div class="bar active" style="--h: 92%"><span>THU</span></div>
+              <div class="bar" style="--h: 78%"><span>FRI</span></div>
+              <div class="bar" style="--h: 85%"><span>SAT</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workout Explorer -->
+    <section class="section" id="workouts">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">TRAINING LIBRARY</span>
+            <h2>Curated Workout Protocols</h2>
+          </div>
+          <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="strength">Strength</button>
+            <button class="filter-btn" data-filter="hiit">HIIT</button>
+            <button class="filter-btn" data-filter="cardio">Cardio</button>
+            <button class="filter-btn" data-filter="mobility">Mobility</button>
+          </div>
+        </div>
+
+        <div class="workout-grid" id="workoutGrid"></div>
+      </div>
+    </section>
+
+    <!-- Biometric & Macro Calculator -->
+    <section class="section section-alt" id="calculator">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">NUTRITION SCIENCE</span>
+            <h2>Biometric & Macro Engine</h2>
+          </div>
+        </div>
+
+        <div class="calc-grid reveal">
+          <form class="glass-card calc-form" id="macroForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Biological Sex</label>
+                <div class="toggle-group" id="genderToggle">
+                  <button type="button" class="toggle-opt active" data-val="male">Male</button>
+                  <button type="button" class="toggle-opt" data-val="female">Female</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="age">Age (yrs)</label>
+                <input type="number" id="age" value="28" min="15" max="90" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="weight">Weight (kg)</label>
+                <input type="number" id="weight" value="78" min="35" max="250" step="0.5" required />
+              </div>
+              <div class="form-group">
+                <label for="height">Height (cm)</label>
+                <input type="number" id="height" value="180" min="120" max="230" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="activity">Activity Multiplier</label>
+              <select id="activity">
+                <option value="1.2">Sedentary (Desk job, minimal training)</option>
+                <option value="1.375">Lightly Active (1–3 sessions/week)</option>
+                <option value="1.55" selected>Moderately Active (3–5 sessions/week)</option>
+                <option value="1.725">Very Active (6–7 intense sessions/week)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Primary Objective</label>
+              <div class="toggle-group" id="goalToggle">
+                <button type="button" class="toggle-opt" data-val="cut">Fat Loss</button>
+                <button type="button" class="toggle-opt active" data-val="maintain">Maintain</button>
+                <button type="button" class="toggle-opt" data-val="bulk">Hypertrophy</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="glass-card calc-results">
+            <div class="result-top">
+              <div>
+                <span class="text-muted">DAILY CALORIC TARGET</span>
+                <div class="big-calories mono"><span id="tdeeVal">2,640</span> <small>KCAL</small></div>
+              </div>
+              <div class="bmi-badge">
+                <span class="text-muted">BMI SCORE</span>
+                <strong class="mono" id="bmiVal">24.1</strong>
+                <small id="bmiStatus" class="text-accent">Optimal</small>
+              </div>
+            </div>
+
+            <div class="macro-bars">
+              <div class="macro-item">
+                <div class="macro-label">
+                  <span>Protein (30%)</span>
+                  <strong class="mono" id="proteinGrams">198g</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill protein" id="proteinBar" style="width: 30%"></div></div>
+              </div>
+
+              <div class="macro-item">
+                <div class="macro-label">
+                  <span>Carbohydrates (45%)</span>
+                  <strong class="mono" id="carbGrams">297g</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill carbs" id="carbBar" style="width: 45%"></div></div>
+              </div>
+
+              <div class="macro-item">
+                <div class="macro-label">
+                  <span>Healthy Fats (25%)</span>
+                  <strong class="mono" id="fatGrams">73g</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill fats" id="fatBar" style="width: 25%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIIT Timer & Habit Tracker -->
+    <section class="section" id="timer">
+      <div class="container dual-grid">
+        <!-- HIIT Timer -->
+        <div class="glass-card timer-card reveal">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">METABOLIC CLOCK</span>
+              <h3>HIIT Interval Timer</h3>
+            </div>
+            <span class="phase-tag" id="timerPhase">READY</span>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg class="timer-svg" viewBox="0 0 220 220">
+              <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+              <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="96"></circle>
+            </svg>
+            <div class="timer-center">
+              <div class="timer-time mono" id="timerDisplay">00:40</div>
+              <div class="timer-round mono" id="roundDisplay">ROUND 1 / 8</div>
+            </div>
+          </div>
+
+          <div class="timer-inputs">
+            <div>
+              <label for="workSec">Work (s)</label>
+              <input type="number" id="workSec" value="40" min="5" max="300" />
+            </div>
+            <div>
+              <label for="restSec">Rest (s)</label>
+              <input type="number" id="restSec" value="20" min="5" max="300" />
+            </div>
+            <div>
+              <label for="totalRounds">Rounds</label>
+              <input type="number" id="totalRounds" value="8" min="1" max="30" />
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="startTimerBtn">Start</button>
+            <button class="btn btn-outline" id="pauseTimerBtn">Pause</button>
+            <button class="btn btn-ghost" id="resetTimerBtn">Reset</button>
+          </div>
+        </div>
+
+        <!-- Daily Habit Tracker -->
+        <div class="glass-card tracker-card reveal" id="tracker">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">DAILY DISCIPLINE</span>
+              <h3>Protocol Checklist</h3>
+            </div>
+            <span class="mono text-accent" id="habitPercent">0%</span>
+          </div>
+
+          <div class="progress-track mb-1">
+            <div class="progress-fill protein" id="habitBar" style="width: 0%"></div>
+          </div>
+
+          <form class="habit-add" id="habitForm">
+            <input type="text" id="habitInput" placeholder="Add custom target (e.g., 10,000 steps)..." required />
+            <button type="submit" class="btn btn-primary btn-sm">Add</button>
+          </form>
+
+          <ul class="habit-list" id="habitList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Membership Pricing -->
+    <section class="section section-alt" id="pricing">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">MEMBERSHIPS</span>
+          <h2>Invest In Your Output</h2>
+          <div class="billing-switch">
+            <span>Monthly</span>
+            <label class="switch">
+              <input type="checkbox" id="billingToggle" />
+              <span class="slider"></span>
+            </label>
+            <span>Annual <span class="discount-pill">SAVE 25%</span></span>
+          </div>
+        </div>
+
+        <div class="pricing-grid reveal">
+          <div class="glass-card price-card">
+            <h3>Foundation</h3>
+            <p class="text-muted">Essential tracking & core workout programs.</p>
+            <div class="price mono">$<span class="price-val" data-monthly="29" data-annual="22">29</span><small>/mo</small></div>
+            <ul class="feature-list">
+              <li>Full Workout Protocol Library</li>
+              <li>Macro & TDEE Calculator</li>
+              <li>HIIT Metabolic Timer</li>
+              <li>Community Leaderboard</li>
+            </ul>
+            <button class="btn btn-outline full-width select-plan" data-plan="Foundation">Select Foundation</button>
+          </div>
+
+          <div class="glass-card price-card featured">
+            <div class="popular-tag">MOST POPULAR</div>
+            <h3>Performance Pro</h3>
+            <p class="text-muted">Adaptive periodization & recovery analytics.</p>
+            <div class="price mono">$<span class="price-val" data-monthly="59" data-annual="44">59</span><small>/mo</small></div>
+            <ul class="feature-list">
+              <li>Everything in Foundation</li>
+              <li>Custom Hypertrophy & Strength Blocks</li>
+              <li>Weekly Macro Auto-Adjustments</li>
+              <li>1-on-1 Form Video Reviews</li>
+            </ul>
+            <button class="btn btn-primary full-width select-plan" data-plan="Performance Pro">Start 7-Day Trial</button>
+          </div>
+
+          <div class="glass-card price-card">
+            <h3>Elite Coaching</h3>
+            <p class="text-muted">Dedicated human performance director.</p>
+            <div class="price mono">$<span class="price-val" data-monthly="129" data-annual="97">129</span><small>/mo</small></div>
+            <ul class="feature-list">
+              <li>Everything in Performance Pro</li>
+              <li>Bespoke Daily Programming</li>
+              <li>Bi-Weekly Video Strategy Calls</li>
+              <li>24/7 Direct Coach Messaging</li>
+            </ul>
+            <button class="btn btn-outline full-width select-plan" data-plan="Elite Coaching">Apply for Elite</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#hero" class="logo"><span class="logo-dot"></span>KINETIX</a>
+      <p class="text-muted">&copy; 2026 KINETIX Performance Systems. Built for measurable results.</p>
+    </div>
+  </footer>
+
+  <!-- Workout Detail Modal -->
+  <div class="modal-backdrop" id="workoutModal" aria-hidden="true">
+    <div class="glass-card modal-box">
+      <button class="modal-close" id="closeModal" aria-label="Close Modal">&times;</button>
+      <span class="eyebrow" id="modalCategory">STRENGTH</span>
+      <h3 id="modalTitle">Workout Title</h3>
+      <p class="text-muted" id="modalMeta">45 Mins • Intermediate • 520 kcal</p>
+      <div class="modal-exercises" id="modalExercises"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="loadToTimerBtn">Load Intervals into Timer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
